@@ -1,0 +1,54 @@
+* { box-sizing: border-box; margin:0; padding:0; }
+body { font-family: system-ui, sans-serif; background:#f0fdf4; color:#111827; }
+header { background:#065f46; color:white; padding:1.2rem 2rem; display:flex; justify-content:space-between; align-items:center; }
+header h1 { margin:0; font-size:1.9rem; }
+nav a, header a { color:white; text-decoration:none; font-weight:500; }
+
+main { max-width:1100px; margin:2rem auto; padding:0 1.5rem; }
+
+.stan, .historia { background:white; padding:2rem; border-radius:12px; box-shadow:0 4px 15px rgba(0,0,0,0.07); margin-bottom:2rem; }
+h2, h3 { color:#047857; margin-bottom:1rem; }
+
+.formularze { display:grid; grid-template-columns:repeat(auto-fit, minmax(340px,1fr)); gap:1.8rem; }
+
+.karta {
+  background:white;
+  padding:1.8rem;
+  border-radius:12px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.07);
+  border-left:6px solid #10b981;
+  border-bottom :6px solid #10b981;
+}
+
+form { display:flex; flex-direction:column; gap:1rem; }
+label { display:flex; flex-direction:column; gap:0.4rem; font-weight:500; }
+input { padding:0.75rem; border:1px solid #a7f3d0; border-radius:8px; background:#ecfdf5; }
+button { padding:0.9rem; background:#10b981; color:white; border:none; border-radius:8px; font-size:1.05rem; cursor:pointer; }
+button:hover { background:#059669; }
+
+table { width:100%; border-collapse:collapse; margin-top:1rem; }
+th, td { padding:0.9rem; text-align:left; border-bottom:1px solid #d1fae5; }
+th { background:#ecfdf5; }
+
+ol { counter-reset:item; list-style:none; padding-left:4rem; }
+ol li {
+  counter-increment:item;
+  position:relative;
+  padding: 0.9rem 1.2rem 0.9rem 3.5rem;
+  margin-bottom:0.8rem;
+  background:#ecfdf5;
+  border-radius:8px;
+  border-left:5px solid #10b981;
+  min-height: 2.5rem;;
+}
+ol li::before {
+  content:counter(item)".";
+  position:absolute;
+  left:0.8rem;
+  width:2.8rem;
+  text-align:right;
+  color:#047857;
+  font-weight:bold;
+}
+
+.blad { color:#b91c1c; background:#fee2e2; padding:1rem; border-radius:8px; margin-bottom:1.5rem; }

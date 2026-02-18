@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>System accountant</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>System accountant</h1>
+    <a href="/historia/">Historia operacji →</a>
+  </header>
+
+  <main>
+    <section class="stan">
+      <h2>Aktualny stan</h2>
+      <p>Saldo: <strong>{{ saldo|round(2) }} zł</strong></p>
+
+      <h3>Magazyn</h3>
+      <table>
+  <tr><th>Produkt</th><th>Ilość</th><th>Cena</th></tr>
+  {% for prod in magazyn %}
+  <tr>
+    <td>{{ prod.nazwa }}</td>
+    <td>{{ prod.ilosc }} szt.</td>
+    <td>{{ prod.cena|round(2) }} zł</td>
+  </tr>
+  {% endfor %}
+</table>
+    </section>
+
+    <div class="formularze">
+      <section class="karta">
+        <h3>Zakup</h3>
+        <form method="post" action="/zakup">
+          <label>Nazwa produktu <input type="text" name="nazwa" required></label>
+          <label>Cena jednostkowa <input type="number" name="cena" step="0.01" required></label>
+          <label>Ilość <input type="number" name="ilosc" min="1" required></label>
+          <button type="submit">Wykonaj zakup</button>
+        </form>
+      </section>
+
+      <section class="karta">
+        <h3>Sprzedaż</h3>
+        <form method="post" action="/sprzedaz">
+          <label>Nazwa produktu <input type="text" name="nazwa" required></label>
+          <label>Ilość <input type="number" name="ilosc" min="1" required></label>
+          <button type="submit">Wykonaj sprzedaż</button>
+        </form>
+      </section>
+
+      <section class="karta">
+        <h3>Zmiana salda</h3>
+        <form method="post" action="/saldo">
+          <!--<label>Komentarz <input type="text" name="komentarz" required></label>-->
+          <label>Wartość <input type="number" name="wartosc" step="0.01" required></label>
+          <button type="submit">Zmień saldo</button>
+        </form>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
